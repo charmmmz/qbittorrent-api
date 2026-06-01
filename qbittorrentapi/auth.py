@@ -122,7 +122,12 @@ class AuthAPIMixIn(Request):
         :return: SID auth cookie from qBittorrent or None if one isn't already acquired
         """
         if self._http_session:
-            return self._http_session.cookies.get("SID", None)
+            session_cookie = self._http_session.cookies.get("SID", None)
+            if session_cookie:
+                return session_cookie
+            for cookie_name, cookie_value in self._http_session.cookies.items():
+                if cookie_name.startswith("QBT_SID_"):
+                    return cookie_value
         return None
 
     @login_required

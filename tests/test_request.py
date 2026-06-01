@@ -63,6 +63,14 @@ def test_log_in_via_auth():
         client_bad.auth_log_in(username="asdf", password="asdfasdf")
 
 
+def test_is_logged_in_with_port_specific_session_cookie():
+    client = Client(host="localhost", port=8080, VERIFY_WEBUI_CERTIFICATE=False)
+    client._session.cookies.set("QBT_SID_8080", "new-session")
+
+    assert client.is_logged_in is True
+    assert client._SID == "new-session"
+
+
 @pytest.mark.parametrize(
     "hostname",
     (
